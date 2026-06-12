@@ -1,0 +1,72 @@
+import streamlit as st
+
+st.set_page_config(page_title="VerIQ", page_icon="✅")
+
+# Title
+st.title("🔐 VerIQ")
+st.subheader("Verify Your Field Sales Agent Instantly")
+
+st.markdown(
+    """
+    Verify the identity of your visiting sales representative,
+    view arrival details, and prepare required documents before the meeting.
+    """
+)
+
+st.divider()
+
+# Agent Information
+st.header("👤 Agent Verification")
+
+agent_name = "Rahul Sharma"
+employee_id = "EMP10245"
+company = "ABC Insurance Pvt Ltd"
+
+st.success("✅ Identity Verified by Employer")
+
+st.write(f"**Agent Name:** {agent_name}")
+st.write(f"**Employee ID:** {employee_id}")
+st.write(f"**Company:** {company}")
+
+st.divider()
+
+# Visit Details
+st.header("📅 Visit Details")
+
+visit_date = st.date_input("Scheduled Visit Date")
+arrival_time = st.time_input("Expected Arrival Time")
+
+st.info(f"Agent expected on **{visit_date}** at **{arrival_time}**")
+
+st.divider()
+
+# Documents Required
+st.header("📄 Required Documents")
+
+documents = [
+    "Government ID Proof",
+    "Address Proof",
+    "Passport-size Photograph",
+    "Income Proof (if applicable)"
+]
+
+for doc in documents:
+    st.checkbox(doc, disabled=True)
+
+st.divider()
+
+# Meeting Information
+st.header("ℹ️ What to Expect")
+
+st.write("• Meeting Duration: 20-30 minutes")
+st.write("• Product Discussion and Eligibility Check")
+st.write("• Document Verification")
+st.write("• Next Steps Explanation")
+
+st.divider()
+
+# Verify Button
+if st.button("Verify Agent"):
+    st.balloons()
+    st.success("Agent identity successfully verified!")
+    st.write("You can confidently proceed with the scheduled meeting.")
